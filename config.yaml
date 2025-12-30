@@ -1,0 +1,156 @@
+# Travel Timeline Video Configuration
+
+# Input settings
+input:
+  # Path to input data file (CSV or JSON)
+  file: "timeline_points_2025.csv"
+  # Data format: 'csv' or 'timeline_json'
+  format: "csv"
+  # Timezone for local time display
+  timezone: "Africa/Johannesburg"
+
+# Output settings
+output:
+  # Output directory
+  dir: "output"
+  # Base filename (without extension)
+  name: "travel_story_2025"
+  # Output formats: mp4, html, gif (can specify multiple)
+  formats: ["mp4"]
+  # Video settings
+  video:
+    fps: 30
+    duration_seconds: 60
+    width: 1080
+    height: 1920
+    dpi: 200
+    codec: "libx264"
+    bitrate: 16000
+
+# Data processing
+processing:
+  # Minimum movement in km to register as a new point
+  min_move_km: 0.25
+  # Round coordinates to this many decimal places
+  round_degrees: 4
+  # Flight detection
+  flight:
+    # Distance threshold in km to detect flights
+    distance_threshold_km: 800
+    # Maximum time gap in hours for flight detection
+    max_gap_hours: 120
+    # Number of arc points for smooth flight paths
+    arc_points: 240
+
+# Camera settings
+camera:
+  # Define camera regions [lat_min, lat_max, lon_min, lon_max]
+  regions:
+    south_africa: [-35.5, -21.0, 16.0, 33.5]
+    europe: [33.0, 51.0, 5.0, 46.0]
+    world: [-55.0, 72.0, -180.0, 180.0]
+  
+  # Camera transitions (in frames)
+  transitions:
+    sa_to_world: 36
+    hold_world_out: 18
+    world_to_follow: 14
+    follow_to_eu: 36
+    eu_to_world: 36
+    hold_world_back: 18
+    world_to_follow_back: 14
+    follow_to_sa: 36
+  
+  # Flight camera settings
+  flight:
+    frames_out: 180
+    frames_back: 180
+    follow_smooth: 0.18
+  
+  # Region weights for frame allocation
+  weights:
+    europe: 2.6
+    default: 1.0
+
+# Slow motion regions (optional)
+slow_motion:
+  enabled: true
+  regions:
+    - name: "Namibia Road Trip"
+      start: "2025-05-26"
+      end: "2025-06-03"
+      weight: 2.8  # Higher = slower
+
+# Visual style
+style:
+  colors:
+    background: "#0b1220"
+    land: "#18263a"
+    border: "#3c5472"
+    history: [0.72, 0.82, 1.00, 0.14]
+    tail: [0.00, 1.00, 0.86, 0.98]
+    tail_glow: [0.00, 1.00, 0.86, 0.16]
+    dot: [1.00, 1.00, 1.00, 1.00]
+    halo: [0.00, 1.00, 0.86, 0.12]
+  
+  line_widths:
+    history: 1.2
+    tail: 2.0
+    tail_glow: 6.5
+  
+  sizes:
+    dot: 85
+    halo: 240
+    tail_length: 260
+  
+  tail_dash: [0, [1, 6]]
+  
+  vignette:
+    resolution: 560
+    strength: 0.32
+    power: 1.5
+  
+  timeline_bar:
+    x: 0.10
+    y: 0.885
+    width: 0.80
+    height: 0.008
+    date_offset_y: 0.020
+  
+  closing:
+    fade_frames: 30
+    halo_grow: 2.2
+    cut_frames: 12
+
+# City labels
+labels:
+  # Update label every N frames
+  update_frequency: 12
+  # Maximum distance in km to match city
+  max_distance_km: 55.0
+  # Cache file for city lookups
+  cache_file: "data/city_cache.json"
+  # Manual city tags [start_date, end_date, label]
+  manual_tags:
+    - ["2025-05-25", "2025-05-25", "Kuruman"]
+    - ["2025-05-26", "2025-05-26", "Upington"]
+    - ["2025-05-27", "2025-05-27", "Onseepkans"]
+    - ["2025-05-28", "2025-06-01", "Fish River Canyon"]
+
+# Natural Earth data
+natural_earth:
+  data_dir: "data"
+  countries:
+    url: "https://naciscdn.org/naturalearth/110m/cultural/ne_110m_admin_0_countries.zip"
+    shapefile: "ne_110m_admin_0_countries/ne_110m_admin_0_countries.shp"
+  populated_places:
+    url: "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip"
+    shapefile: "ne_10m_populated_places/ne_10m_populated_places.shp"
+
+# Journey-specific settings (can be detected or manually set)
+journey:
+  year: 2025
+  # Key date for detecting journey phases
+  key_date: "2025-06-07"
+  # Auto-detect journey phases
+  auto_detect: true

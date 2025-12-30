@@ -1,0 +1,3 @@
+# Keep data directory structure but ignore downloaded files
+*.zip
+ne_*/

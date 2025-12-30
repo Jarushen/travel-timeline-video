@@ -1,0 +1,5 @@
+# Keep output directory
+*.mp4
+*.gif
+*.html
+!.gitkeep
